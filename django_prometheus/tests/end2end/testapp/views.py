@@ -5,6 +5,7 @@ from django.db import connections
 from django.http import FileResponse
 from django.shortcuts import render
 from django.template.response import TemplateResponse
+
 from testapp.models import Lawn
 
 
@@ -53,8 +54,7 @@ def sql(request):
             "sql.html",
             {"query": query, "rows": results, "databases": databases},
         )
-    else:
-        return TemplateResponse(request, "sql.html", {"query": None, "rows": None, "databases": databases})
+    return TemplateResponse(request, "sql.html", {"query": None, "rows": None, "databases": databases})
 
 
 def file(request):

@@ -1,5 +1,4 @@
-"""
-Adapted from https://github.com/pygame/pygameweb/blob/master/pygameweb/builds/update_version_from_git.py
+"""Adapted from https://github.com/pygame/pygameweb/blob/master/pygameweb/builds/update_version_from_git.py
 
 For updating the version from git.
 __init__.py contains a __version__ field.
@@ -21,7 +20,6 @@ Get the branch/tag name with this.
     git symbolic-ref -q --short HEAD || git describe --tags --exact-match
 """
 
-import io
 import re
 import subprocess
 import sys
@@ -68,7 +66,7 @@ def get_git_version_info():
 
 
 def prerelease_version():
-    """return what the prerelease version should be.
+    """Return what the prerelease version should be.
     https://packaging.python.org/tutorials/distributing-packages/#pre-release-versioning
     0.0.2.dev22
     """
@@ -91,8 +89,7 @@ def get_version():
 
 
 def increase_patch_version(old_version):
-    """
-    :param old_version: 2.0.1
+    """:param old_version: 2.0.1
     :return: 2.0.2.dev
     """
     return f"{old_version.major}.{old_version.minor}.{old_version.micro + 1}.dev"
@@ -100,7 +97,7 @@ def increase_patch_version(old_version):
 
 def release_version_correct():
     """Makes sure the:
-    - prerelease verion for master is correct.
+    - prerelease version for master is correct.
     - release version is correct for tags.
     """
     print("update for a pre release version")
@@ -125,5 +122,6 @@ if __name__ == "__main__":
     else:
         print(
             "Invalid usage. Supply 0 or 1 arguments. "
-            "Argument can be either a version '1.2.3' or 'patch' if you want to increase the patch-version (1.2.3 -> 1.2.4.dev)"
+            "Argument can be either a version '1.2.3' or 'patch' "
+            "if you want to increase the patch-version (1.2.3 -> 1.2.4.dev)",
         )

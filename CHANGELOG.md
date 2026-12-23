@@ -1,6 +1,28 @@
 # Changelog
 
-## v2.4.0 - UNPUBLISHED
+## v2.6.0 - UNRELEASED
+
+* Add support for Django 6.1.
+* Drop support for Python 3.9.
+* TBD
+
+## v2.5.0 - May 26th, 2026
+
+* Add support for Django 5.2 and 6.0.
+* Drop support for Django 5.0 (EOL).
+* Add support for Python 3.13, 3.14, and free threaded 3.14t.
+
+## v2.4.1 - June 25th, 2025
+
+* Add Django version to install requirements.
+
+## v2.4.0 - June 18th, 2025
+
+* Add support for Django 5.0 and Python 3.12.
+* Replace black, flake8 and isort with Ruff
+* Drop support for Django 3.2 (Python 3.7), 4.0 and 4.1
+* Project moved to the [Django Commons](https://github.com/django-commons) GitHub organization.
+* Add pyupgrade and yamlfmt pre-commit hooks
 
 ## v2.3.1 - May 2nd, 2023
 
@@ -8,7 +30,7 @@
 
 ## v2.3.0 - May 2nd, 2023
 
-* Remove support for Python 3.6, Django versions older tha than 3.2
+* Remove support for Python 3.6, Django versions older than 3.2
 * Fix two latency metrics not using PROMETHEUS_LATENCY_BUCKETS setting, Thanks [@AleksaC](https://github.com/korfuri/django-prometheus/pull/343)
 * Support new cache backend names in newer Django versions, Thanks [@tneuct](https://github.com/korfuri/django-prometheus/pull/329)
 * Make export of migrations False by default, Thanks [@kaypee90](https://github.com/korfuri/django-prometheus/pull/313)
@@ -35,7 +57,7 @@
   * use tox
   * Use pytest
   * use Black
-  * Automate pre-releases on every commit ot master
+  * Automate pre-releases on every commit to master
   * Fix flaky tests.
 
 ## v1.1.0 -  Sep 28, 2019

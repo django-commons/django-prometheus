@@ -1,12 +1,12 @@
 django-redis>=4.12.1
-black
-flake8
-prometheus-client>=0.12.0
+prometheus-client>=0.26.0
 pip-prometheus>=1.2.1
 mysqlclient
-psycopg2
-pytest==7.3.1
+psycopg
+pytest==9.2.0
 pytest-django
 pylibmc
 pymemcache
 python-memcached
+setuptools>=84.2.1,<85.0.0
+wheel

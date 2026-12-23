@@ -40,9 +40,9 @@ TEMPLATES = [
                 "django.template.context_processors.request",
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
-            ]
+            ],
         },
-    }
+    },
 ]
 
 WSGI_APPLICATION = "testapp.wsgi.application"
@@ -80,6 +80,10 @@ DATABASES = {
         "HOST": "127.0.0.1",
         "PORT": "3306",
     },
+    "spatialite": {
+        "ENGINE": "django_prometheus.db.backends.spatialite",
+        "NAME": "db_spatialite.sqlite3",
+    },
     # The following databases are used by test_db.py only
     "test_db_1": {
         "ENGINE": "django_prometheus.db.backends.sqlite3",
@@ -114,6 +118,10 @@ CACHES = {
     "locmem": {
         "BACKEND": "django_prometheus.cache.backends.locmem.LocMemCache",
         "LOCATION": os.path.join(_tmp_cache_dir, "locmem_cache"),
+    },
+    "native_redis": {
+        "BACKEND": "django_prometheus.cache.backends.redis.NativeRedisCache",
+        "LOCATION": "redis://127.0.0.1:6379/0",
     },
     "redis": {
         "BACKEND": "django_prometheus.cache.backends.redis.RedisCache",

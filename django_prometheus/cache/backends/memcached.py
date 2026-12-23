@@ -13,18 +13,15 @@ class MemcachedPrometheusCacheMixin:
         cached = super().get(key, default=None, version=version)
         if cached is not None:
             django_cache_hits_total.labels(backend="memcached").inc()
-        else:
-            django_cache_misses_total.labels(backend="memcached").inc()
-        return cached or default
+            return cached
+
+        django_cache_misses_total.labels(backend="memcached").inc()
+        return default
 
 
 class PyLibMCCache(MemcachedPrometheusCacheMixin, memcached.PyLibMCCache):
     """Inherit memcached to add metrics about hit/miss ratio"""
 
-    pass
-
 
 class PyMemcacheCache(MemcachedPrometheusCacheMixin, memcached.PyMemcacheCache):
     """Inherit memcached to add metrics about hit/miss ratio"""
-
-    pass
