@@ -55,7 +55,7 @@ jobs:
       - name: Install dependencies
         run: |
           pip install --upgrade "pip>=23.1.1"
-          pip install --upgrade "tox-gh-actions==3.3.0" coverage
+          pip install --upgrade coverage tox-gh-actions
       - name: Log versions
         run: |
           python --version
