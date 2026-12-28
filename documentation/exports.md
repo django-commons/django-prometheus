@@ -37,7 +37,7 @@ It can be enabled by adding the following line in your `settings.py`:
 
 ```python
 PROMETHEUS_METRICS_EXPORT_PORT = 8001
-PROMETHEUS_METRICS_EXPORT_ADDRESS = ''  # all addresses
+PROMETHEUS_METRICS_EXPORT_ADDRESS = ""  # all addresses
 ```
 
 However, by default this mechanism is disabled, because it is not
@@ -53,7 +53,7 @@ production, you may wish to modify your manage.py to ensure that this
 option is always active:
 
 ```python
-    execute_from_command_line(sys.argv + ['--noreload'])
+execute_from_command_line(sys.argv + ["--noreload"])
 ```
 
 ## Exporting /metrics in a WSGI application with multiple processes per process
@@ -79,7 +79,7 @@ targets as you have workers, using each port separately.
 This approach requires the application to be loaded into each child process.
 uWSGI and Gunicorn typically load the application into the master process before forking the child processes.
 Set the [lazy-apps option](https://uwsgi-docs.readthedocs.io/en/latest/Options.html#lazy-apps) to `true` (uWSGI)
-or the [preload-app option](https://docs.gunicorn.org/en/stable/settings.html#preload-app) to `false` (Gunicorn)
+or the [preload-app option](https://gunicorn.org/reference/settings/#preload_app) to `false` (Gunicorn)
 to change this behaviour.
 
 
@@ -110,8 +110,8 @@ Modify this in settings before any metrics are created:
 try:
     import prometheus_client
     import uwsgi
-    prometheus_client.values.ValueClass = prometheus_client.values.MultiProcessValue(
-        process_identifier=uwsgi.worker_id)
+
+    prometheus_client.values.ValueClass = prometheus_client.values.MultiProcessValue(process_identifier=uwsgi.worker_id)
 except ImportError:
     pass  # not running in uwsgi
 ```
