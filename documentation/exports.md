@@ -79,7 +79,7 @@ targets as you have workers, using each port separately.
 This approach requires the application to be loaded into each child process.
 uWSGI and Gunicorn typically load the application into the master process before forking the child processes.
 Set the [lazy-apps option](https://uwsgi-docs.readthedocs.io/en/latest/Options.html#lazy-apps) to `true` (uWSGI)
-or the [preload-app option](https://docs.gunicorn.org/en/stable/settings.html#preload-app) to `false` (Gunicorn)
+or the [preload-app option](https://gunicorn.org/reference/settings/#preload_app) to `false` (Gunicorn)
 to change this behaviour.
 
 
