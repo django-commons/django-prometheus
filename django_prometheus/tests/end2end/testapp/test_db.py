@@ -1,6 +1,6 @@
 import pytest
 from django.conf import settings
-from django.db import connections
+from django.db import OperationalError, connections
 
 from django_prometheus.testutils import (
     assert_metric_compare,
@@ -46,10 +46,8 @@ class TestDbMetrics(BaseDBTest):
         for _ in range(200):
             cursor_db2.execute("SELECT 2")
         cursor_db1.execute("SELECT 3")
-        try:
+        with pytest.raises(OperationalError):
             cursor_db1.execute("this is clearly not valid SQL")
-        except Exception:
-            pass
 
         assert_metric_equal(
             1,
