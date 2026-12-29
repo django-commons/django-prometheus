@@ -4,9 +4,11 @@ Verifies that cursor_factory wrapping works correctly and does not
 re-wrap when connections are reused from a pool (issue #445).
 """
 
+import os
 from unittest.mock import MagicMock, patch
 
 import pytest
+from django.core.exceptions import ImproperlyConfigured
 
 from django_prometheus.db.common import ExportingCursorWrapper
 
@@ -14,10 +16,8 @@ try:
     from django.contrib.gis.gdal import libgdal  # noqa: F401
 
     _has_gdal = True
-except Exception:
+except (ImportError, ImproperlyConfigured, OSError):
     _has_gdal = False
-
-import os
 
 _can_import_postgis_backend = False
 if os.environ.get("DJANGO_SETTINGS_MODULE"):
@@ -25,7 +25,7 @@ if os.environ.get("DJANGO_SETTINGS_MODULE"):
         import django.contrib.gis.db.backends.postgis.base  # noqa: F401
 
         _can_import_postgis_backend = True
-    except Exception:
+    except (ImportError, ImproperlyConfigured, OSError):
         pass
 
 
