@@ -5,6 +5,7 @@
 * Add support for Django 6.1.
 * Add support for Python 3.15.
 * Drop support for Python 3.9 & 3.10
+* Drop support for Django 4.2
 
 ## v2.5.0 - May 26th, 2026
 
