@@ -44,7 +44,6 @@ class TestExportMigrations:
     @patch("django.db.migrations.executor.MigrationExecutor")
     def test_export_migrations_with_real_database(self, mock_executor_class, mock_connections):
         """Test ExportMigrations with a non-empty database connection."""
-
         # Create a mock connection that is NOT a DatabaseWrapper (dummy)
         mock_connections.databases = {"default": {}}
         mock_connection = MagicMock()

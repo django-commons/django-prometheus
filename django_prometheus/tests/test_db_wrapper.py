@@ -11,10 +11,10 @@ import pytest
 from django_prometheus.db.common import ExportingCursorWrapper
 
 try:
-    from django.contrib.gis.gdal import libgdal  # noqa: F401
+    from django.contrib.gis.gdal import libgdal  # ruff: ignore[unused-import]
 
     _has_gdal = True
-except Exception:
+except Exception:  # ruff: ignore[catch-exception-or-base-exception]
     _has_gdal = False
 
 import os
@@ -22,10 +22,10 @@ import os
 _can_import_postgis_backend = False
 if os.environ.get("DJANGO_SETTINGS_MODULE"):
     try:
-        import django.contrib.gis.db.backends.postgis.base  # noqa: F401
+        import django.contrib.gis.db.backends.postgis.base  # ruff: ignore[unused-import]
 
         _can_import_postgis_backend = True
-    except Exception:
+    except Exception:  # ruff: ignore[catch-exception-or-base-exception,try-except-pass]
         pass
 
 
@@ -101,7 +101,6 @@ class TestPostgresqlGetConnectionParams:
         """get_new_connection() no longer modifies cursor_factory on the
         connection, so pooled connections are not re-wrapped.
         """
-
         mock_conn = MagicMock()
         already_wrapped = ExportingCursorWrapper(DummyCursor, "default", "postgresql")
         mock_conn.cursor_factory = already_wrapped

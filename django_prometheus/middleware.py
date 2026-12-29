@@ -228,10 +228,12 @@ class PrometheusAfterMiddleware(MiddlewareMixin):
 
     def _get_view_name(self, request):
         view_name = "<unnamed view>"
-        if hasattr(request, "resolver_match"):
-            if request.resolver_match is not None:
-                if request.resolver_match.view_name is not None:
-                    view_name = request.resolver_match.view_name
+        if (
+            hasattr(request, "resolver_match")
+            and request.resolver_match is not None
+            and request.resolver_match.view_name is not None
+        ):
+            view_name = request.resolver_match.view_name
         return view_name
 
     def process_view(self, request, view_func, *view_args, **view_kwargs):

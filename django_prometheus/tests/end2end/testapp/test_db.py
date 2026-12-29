@@ -48,7 +48,7 @@ class TestDbMetrics(BaseDBTest):
         cursor_db1.execute("SELECT 3")
         try:
             cursor_db1.execute("this is clearly not valid SQL")
-        except Exception:
+        except Exception:  # ruff: ignore[catch-exception-or-base-exception,try-except-pass]
             pass
 
         assert_metric_equal(

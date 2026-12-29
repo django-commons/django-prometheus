@@ -55,7 +55,7 @@ def migrate_version(new_version):
 def is_master_branch():
     cmd = "git rev-parse --abbrev-ref HEAD"
     tag_branch = subprocess.check_output(cmd, shell=True)
-    return tag_branch in [b"master\n"]
+    return tag_branch == b"master\n"
 
 
 def get_git_version_info():
@@ -70,7 +70,7 @@ def prerelease_version():
     https://packaging.python.org/tutorials/distributing-packages/#pre-release-versioning
     0.0.2.dev22
     """
-    ver, commits_since, githash = get_git_version_info()
+    ver, commits_since, _githash = get_git_version_info()
     initpy_ver = get_version()
 
     assert initpy_ver > ver, "the django_prometheus/__init__.py version should be newer than the last tagged release."
@@ -79,7 +79,7 @@ def prerelease_version():
 
 def get_version():
     """Returns version from django_prometheus/__init__.py"""
-    version_file = _INIT_FILE.read_text()
+    version_file = _INIT_FILE.read_text(encoding="utf-8")
     version_match = re.search(r'^__version__ = [\'"]([^\'"]*)[\'"]', version_file, re.MULTILINE)
     if not version_match:
         raise RuntimeError("Unable to find version string.")
