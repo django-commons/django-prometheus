@@ -5,6 +5,7 @@ re-wrap when connections are reused from a pool (issue #445).
 """
 
 import os
+from importlib.util import find_spec
 from unittest.mock import MagicMock, patch
 
 import pytest
@@ -13,19 +14,15 @@ from django.core.exceptions import ImproperlyConfigured
 from django_prometheus.db.common import ExportingCursorWrapper
 
 try:
-    from django.contrib.gis.gdal import libgdal  # noqa: F401
-
-    _has_gdal = True
-except (ImportError, ImproperlyConfigured, OSError):
+    _has_gdal = find_spec("django.contrib.gis.gdal.libgdal") is not None
+except (ImproperlyConfigured, OSError):
     _has_gdal = False
 
 _can_import_postgis_backend = False
 if os.environ.get("DJANGO_SETTINGS_MODULE"):
     try:
-        import django.contrib.gis.db.backends.postgis.base  # noqa: F401
-
-        _can_import_postgis_backend = True
-    except (ImportError, ImproperlyConfigured, OSError):
+        _can_import_postgis_backend = find_spec("django.contrib.gis.db.backends.postgis.base") is not None
+    except (ImproperlyConfigured, OSError):
         pass
 
 
