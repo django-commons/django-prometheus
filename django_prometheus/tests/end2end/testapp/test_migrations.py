@@ -2,7 +2,12 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from django_prometheus.migrations import ExportMigrations, ExportMigrationsForDatabase
+from django_prometheus.migrations import (
+    ExportMigrations,
+    ExportMigrationsForDatabase,
+    applied_migrations,
+    unapplied_migrations,
+)
 from django_prometheus.testutils import assert_metric_equal
 
 
@@ -35,6 +40,11 @@ class TestMigrations:
         assert_metric_equal(0, M("unapplied_total"), connection="fakedb1")
         assert_metric_equal(2, M("applied_total"), connection="fakedb2")
         assert_metric_equal(1, M("unapplied_total"), connection="fakedb2")
+
+    def test_gauges_use_multiprocess_max_mode(self):
+        """Migration counts are global per database, so multiprocess mode must aggregate by max."""
+        assert unapplied_migrations._multiprocess_mode == "max"
+        assert applied_migrations._multiprocess_mode == "max"
 
 
 class TestExportMigrations:
