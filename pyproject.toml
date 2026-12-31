@@ -30,11 +30,11 @@ dependencies = [
 dynamic = ["version"]
 
 [project.urls]
-Homepage = "http://github.com/korfuri/django-prometheus"
-Changelog = "https://github.com/korfuri/django-prometheus/blob/master/CHANGELOG.md"
-Documentation = "https://github.com/korfuri/django-prometheus/blob/master/README.md"
-Source = "https://github.com/korfuri/django-prometheus"
-Tracker = "https://github.com/korfuri/django-prometheus/issues"
+Homepage = "https://github.com/django-commons/django-prometheus"
+Changelog = "https://github.com/django-commons/django-prometheus/blob/master/CHANGELOG.md"
+Documentation = "https://github.com/django-commons/django-prometheus/blob/master/README.md"
+Source = "https://github.com/django-commons/django-prometheus"
+Tracker = "https://github.com/django-commons/django-prometheus/issues"
 
 [build-system]
 requires = ["setuptools >= 84.2.1, < 85.0.0", "wheel >= 0.48.0"]

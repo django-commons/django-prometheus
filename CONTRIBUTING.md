@@ -2,14 +2,16 @@
 
 ## Git
 
-Feel free to send pull requests, even for the tiniest things. Watch
-for Travis' opinion on them ([![Build
-Status](https://travis-ci.org/korfuri/django-prometheus.svg?branch=master)](https://travis-ci.org/korfuri/django-prometheus)).
+Feel free to send pull requests, even for the tiniest things. GitHub
+Actions runs the tests and linters on each of them with
+[tox](https://tox.wiki/).
 
-Travis will also make sure your code is pep8 compliant, and it's a
-good idea to run flake8 as well (on django_prometheus/ and on
-tests/). The code contains "unused" imports on purpose so flake8 isn't
-run automatically.
+To run the linters yourself, install
+[pre-commit](https://pre-commit.com/) and run:
+
+```shell
+pre-commit run --all-files
+```
 
 ## Tests
 

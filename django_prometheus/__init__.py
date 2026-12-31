@@ -1,6 +1,6 @@
 """Django-Prometheus
 
-https://github.com/korfuri/django-prometheus
+https://github.com/django-commons/django-prometheus
 """
 
 # Import all files that define metrics. This has the effect that
