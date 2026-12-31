@@ -5,8 +5,7 @@ Export Django monitoring metrics for Prometheus.io
 [![Join the chat at https://gitter.im/django-prometheus/community](https://badges.gitter.im/django-prometheus/community.svg)](https://gitter.im/django-prometheus/community?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge)
 
 [![PyPI version](https://badge.fury.io/py/django-prometheus.svg)](http://badge.fury.io/py/django-prometheus)
-[![Build Status](https://github.com/korfuri/django-prometheus/actions/workflows/ci.yml/badge.svg)](https://github.com/korfuri/django-prometheus/actions/workflows/ci.yml)
-[![Coverage Status](https://coveralls.io/repos/github/korfuri/django-prometheus/badge.svg?branch=master)](https://coveralls.io/github/korfuri/django-prometheus?branch=master)
+[![Build Status](https://github.com/django-commons/django-prometheus/actions/workflows/ci.yml/badge.svg)](https://github.com/django-commons/django-prometheus/actions/workflows/ci.yml)
 [![PyPi page link -- Python versions](https://img.shields.io/pypi/pyversions/django-prometheus.svg)](https://pypi.python.org/pypi/django-prometheus)
 
 
@@ -223,7 +222,7 @@ scrape `127.0.0.1:8001` can be found in `examples/prometheus`.
 Here's an example of a PromDash displaying some of the metrics
 collected by django-prometheus:
 
-![Example dashboard](https://raw.githubusercontent.com/korfuri/django-prometheus/master/examples/django-promdash.png)
+![Example dashboard](https://raw.githubusercontent.com/django-commons/django-prometheus/master/examples/django-promdash.png)
 
 ## Adding your own metrics
 
