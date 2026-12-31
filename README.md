@@ -26,8 +26,9 @@ For a detailed list and explanation of all metrics exported by this library, see
 
 ### Requirements
 
-* Django >= 4.2
-* Python 3.10 and above.
+* Python 3.11 and above.
+* Django >= 5.2
+
 
 ### Installation
 
