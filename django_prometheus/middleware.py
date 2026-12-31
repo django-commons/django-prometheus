@@ -281,6 +281,10 @@ class PrometheusAfterMiddleware(MiddlewareMixin):
             self.label_metric(self.metrics.responses_streaming, request, response).inc()
         if hasattr(response, "content"):
             self.label_metric(self.metrics.responses_body_bytes, request, response).observe(len(response.content))
+        # Django may turn a view exception into a response. The exception
+        # hook already recorded latency, but we still need the response metrics.
+        if getattr(request, "prometheus_exception_latency_recorded", False):
+            return response
         if hasattr(request, "prometheus_after_middleware_event"):
             self.label_metric(
                 self.metrics.requests_latency_by_view_method,
@@ -307,3 +311,4 @@ class PrometheusAfterMiddleware(MiddlewareMixin):
             ).observe(TimeSince(request.prometheus_after_middleware_event))
         else:
             self.label_metric(self.metrics.requests_unknown_latency, request).inc()
+        request.prometheus_exception_latency_recorded = True

@@ -26,12 +26,7 @@ def T(metric_name):
 
 
 class TestMiddlewareMetrics:
-    """Test django_prometheus.middleware.
-
-    Note that counters related to exceptions can't be tested as
-    Django's test Client only simulates requests and the exception
-    handling flow is very different in that simulation.
-    """
+    """Test django_prometheus.middleware."""
 
     @pytest.fixture(autouse=True)
     def _setup(self, settings):
@@ -115,18 +110,22 @@ class TestMiddlewareMetrics:
             method="GET",
         )
 
-    def test_exception_latency_histograms(self, client):
+    @pytest.mark.parametrize("propagate", [False, True])
+    def test_exception_latency_histograms(self, client, settings, propagate):
+        settings.DEBUG_PROPAGATE_EXCEPTIONS = propagate
         registry = save_registry()
 
-        try:
+        with pytest.raises(ObjectionException):
             client.get("/objection")
-        except ObjectionException:
-            pass
+
+        assert_metric_diff(registry, 1, T("exceptions_total_by_view"), view="testapp.views.objection")
+        assert_metric_diff(registry, 1, T("exceptions_total_by_type"), type="ObjectionException")
+        if not propagate:
+            assert_metric_diff(registry, 1, T("responses_total_by_status"), status="500")
         assert_metric_diff(
             registry,
-            2,
-            M("requests_latency_seconds_by_view_method_bucket"),
-            le="2.5",
+            1,
+            M("requests_latency_seconds_by_view_method_count"),
             view="testapp.views.objection",
             method="GET",
         )
