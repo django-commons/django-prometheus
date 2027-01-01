@@ -69,8 +69,23 @@ def ExportingCursorWrapper(cursor_class, alias, vendor):
                 return super().execute(*args, **kwargs)
 
         def executemany(self, query, param_list, *args, **kwargs):
-            execute_total.labels(alias, vendor).inc(len(param_list))
-            execute_many_total.labels(alias, vendor).inc(len(param_list))
+            total = execute_total.labels(alias, vendor)
+            many = execute_many_total.labels(alias, vendor)
+            try:
+                count = len(param_list)
+            except TypeError:
+                # Some drivers accept one-shot iterators. Count rows as the
+                # driver requests them without buffering or exhausting the input.
+                def counted(rows):
+                    for row in rows:
+                        total.inc()
+                        many.inc()
+                        yield row
+
+                param_list = counted(param_list)
+            else:
+                total.inc(count)
+                many.inc(count)
             with (
                 query_duration_seconds.labels(**labels).time(),
                 ExceptionCounterByType(errors_total, extra_labels=labels),
