@@ -42,6 +42,27 @@ class TestExportingCursorWrapper:
         wrapped = ExportingCursorWrapper(DummyCursor, "default", "postgresql")
         assert issubclass(wrapped, DummyCursor)
 
+    @patch("django_prometheus.db.common.execute_many_total")
+    @patch("django_prometheus.db.common.execute_total")
+    def test_executemany_streams_parameters(self, total, many):
+        consumed = []
+
+        def rows():
+            yield (1,)
+            assert consumed == [(1,)]
+            yield (2,)
+
+        class StreamingCursor:
+            def executemany(self, query, params):
+                consumed.extend(params)
+                return len(consumed)
+
+        cursor = ExportingCursorWrapper(StreamingCursor, "default", "sqlite")()
+        assert cursor.executemany("INSERT INTO items VALUES (?)", rows()) == 2
+        assert consumed == [(1,), (2,)]
+        for counter in (total, many):
+            assert counter.labels.return_value.inc.call_count == 2
+
     def test_double_wrapping_increases_mro(self):
         """Wrapping an already-wrapped class creates deeper inheritance.
 

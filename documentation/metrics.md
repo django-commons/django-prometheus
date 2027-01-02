@@ -57,6 +57,8 @@ middleware, which are relevant for monitoring the API endpoints in your Django a
 | `django_db_errors_total`                | Counter   | `alias`, `vendor`, `type` | Number of execution errors by database, vendor and exception type.                  |
 | `django_db_query_duration_seconds`      | Histogram | `alias`, `vendor`         | Histogram of query duration by database and vendor.                                 |
 
+For `executemany()` with an iterable that has no length, the query duration and error metrics include time spent producing rows and exceptions raised while the driver consumes the iterable. The execution counters count rows as the driver requests them, so if the driver stops early, only the rows already pulled are counted. For sized batches, the counters still count the full batch upfront. These are execution counters, not counts of committed rows.
+
 ## Labels
 
 - `alias`: The Django database alias, which identifies the specific configured database connection.
